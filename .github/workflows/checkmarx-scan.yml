@@ -24,10 +24,11 @@ jobs:
         uses: checkmarx/ast-github-action@v2
         with:
           project_name: demo_apps-bjb
+          base_uri: https://sng.ast.checkmarx.net
           cx_tenant: ${{ secrets.CX_TENANT }}
-          base_uri: https://ast.checkmarx.net
           cx_client_id: ${{ secrets.CX_CLIENT_ID }}
-          cx_secret: ${{ secrets.CX_SECRET }}
+          cx_client_secret: ${{ secrets.CX_CLIENT_SECRET }}
+          global_params: --base-auth-uri https://sng.iam.checkmarx.net
 
       # Hasil scan (SARIF + ringkasan) disimpan sebagai artifact,
       # bisa diunduh dari halaman run Actions untuk bahan capture demo
